@@ -4,13 +4,11 @@ import { taskService } from '@/services/taskService'
 import type { Task, CreateTaskDto, UpdateTaskDto, TaskStatus } from '@/types/task.types'
 
 export const useTaskStore = defineStore('task', () => {
-    // State
     const tasks = ref<Task[]>([])
     const loading = ref(false)
     const error = ref<string | null>(null)
     const currentFilter = ref<TaskStatus | undefined>(undefined)
 
-    // Getters
     const filteredTasks = computed(() => {
         if (!currentFilter.value) return tasks.value
         return tasks.value.filter(task => task.status === currentFilter.value)
@@ -30,7 +28,6 @@ export const useTaskStore = defineStore('task', () => {
         tasks.value.filter(task => task.status === 'completed').length
     )
 
-    // Actions
     async function fetchTasks(status?: TaskStatus) {
         loading.value = true
         error.value = null
@@ -104,18 +101,15 @@ export const useTaskStore = defineStore('task', () => {
     }
 
     return {
-        // State
         tasks,
         loading,
         error,
         currentFilter,
-        // Getters
         filteredTasks,
         taskCount,
         pendingCount,
         inProgressCount,
         completedCount,
-        // Actions
         fetchTasks,
         createTask,
         updateTask,
