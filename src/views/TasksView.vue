@@ -179,7 +179,6 @@ const handleEdit = (task: Task) => {
   selectedTask.value = task;
   isEditing.value = true;
   showForm.value = true;
-  // Scroll to form
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
 

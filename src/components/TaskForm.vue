@@ -10,7 +10,7 @@
           v-model="formData.title"
           type="text"
           placeholder="Ingresa el título de la tarea"
-          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 placeholder-gray-400"
           :class="{ 'border-red-500': errors.title }"
           required
         />
@@ -28,7 +28,7 @@
           v-model="formData.description"
           rows="3"
           placeholder="Agrega una descripción detallada"
-          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none text-gray-900 placeholder-gray-400"
         ></textarea>
       </div>
 
@@ -39,7 +39,7 @@
         <select
           id="status"
           v-model="formData.status"
-          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all bg-white"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all bg-white text-gray-900"
         >
           <option :value="TaskStatus.PENDING">Pendiente</option>
           <option :value="TaskStatus.IN_PROGRESS">En Progreso</option>
@@ -53,13 +53,11 @@
           :disabled="isSubmitting"
           class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          <span v-if="!isSubmitting">{{ isEditMode ? 'Actualizar' : 'Crear' }} Tarea</span>
+          <span v-if="!isSubmitting"
+            >{{ isEditMode ? "Actualizar" : "Crear" }} Tarea</span
+          >
           <span v-else class="flex items-center justify-center">
-            <svg
-              class="animate-spin h-5 w-5 mr-2"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
+            <svg class="animate-spin h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24">
               <circle
                 class="opacity-25"
                 cx="12"
@@ -126,7 +124,14 @@ const errors = reactive({
   title: ''
 })
 
-// Watch for task prop changes (for edit mode)
+const resetForm = () => {
+  formData.title = ''
+  formData.description = ''
+  formData.status = TaskStatus.PENDING
+  errors.title = ''
+  isEditMode.value = false
+}
+
 watch(
   () => props.task,
   (newTask) => {
@@ -196,15 +201,6 @@ const handleCancel = () => {
   emit('cancel')
 }
 
-const resetForm = () => {
-  formData.title = ''
-  formData.description = ''
-  formData.status = TaskStatus.PENDING
-  errors.title = ''
-  isEditMode.value = false
-}
-
-// Expose reset method for parent components
 defineExpose({
   resetForm
 })
